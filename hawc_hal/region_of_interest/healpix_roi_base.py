@@ -1,4 +1,3 @@
-from builtins import object
 _EQUATORIAL = 'equatorial'
 _GALACTIC = 'galactic'
 
@@ -6,7 +5,7 @@ _RING = 'RING'
 _NESTED = 'NESTED'
 
 
-class HealpixROIBase(object):
+class HealpixROIBase:
 
     def active_pixels(self, nside, system=_EQUATORIAL, ordering=_RING):
         """

@@ -1,7 +1,5 @@
-from __future__ import division
 
 import copy
-from builtins import object, zip
 
 import numpy as np
 import pandas as pd
@@ -9,7 +7,6 @@ import scipy.integrate
 import scipy.interpolate
 import scipy.optimize
 from numpy.typing import NDArray
-from past.utils import old_div
 from typing_extensions import Self
 
 # from typing import Self # available on python 3.11+
@@ -46,7 +43,7 @@ class InvalidPSFError(ValueError):
     pass
 
 
-class PSFWrapper(object):
+class PSFWrapper:
     def __init__(self, xs, ys, brightness_interp_x=None, brightness_interp_y=None):
         self._xs = xs
         self._ys = ys
@@ -114,7 +111,7 @@ class PSFWrapper(object):
         return interp_x, interp_y
 
     def find_eef_radius(self, fraction):
-        f = lambda r: fraction - old_div(self.integral(1e-4, r), self._total_integral)
+        f = lambda r: fraction - self.integral(1e-4, r) / self._total_integral
 
         radius, status = scipy.optimize.brentq(
             f, 0.005, _INTEGRAL_OUTER_RADIUS, full_output=True

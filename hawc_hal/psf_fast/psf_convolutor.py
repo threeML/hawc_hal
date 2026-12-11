@@ -1,18 +1,13 @@
-from __future__ import absolute_import, division
-
-from builtins import object, range
-
 import numpy as np
 from numpy.fft import irfftn, rfftn
-from past.utils import old_div
 
 # from scipy.signal import fftconvolve
-from scipy.fftpack import helper
+from scipy.fftpack import next_fast_len
 
 from .psf_interpolator import PSFInterpolator
 
 
-class PSFConvolutor(object):
+class PSFConvolutor:
     def __init__(self, psf_wrapper, flat_sky_proj):
         self._psf = psf_wrapper  # type: PSFWrapper
         self._flat_sky_proj = flat_sky_proj
@@ -25,15 +20,14 @@ class PSFConvolutor(object):
 
         # Crop the kernel at the appropriate radius for this PSF (making sure is divisible by 2)
         kernel_radius_px = int(
-            np.ceil(old_div(self._psf.kernel_radius, flat_sky_proj.pixel_size))
+            np.ceil(self._psf.kernel_radius / flat_sky_proj.pixel_size)
         )
         pixels_to_keep = kernel_radius_px * 2
 
         assert (
-            pixels_to_keep <= psf_stamp.shape[0] and pixels_to_keep <= psf_stamp.shape[1]
-        ), (
-            "The kernel is too large with respect to the model image. Enlarge your model radius."
-        )
+            pixels_to_keep <= psf_stamp.shape[0]
+            and pixels_to_keep <= psf_stamp.shape[1]
+        ), "The kernel is too large with respect to the model image. Enlarge your model radius."
 
         xoff = (psf_stamp.shape[0] - pixels_to_keep) // 2
         yoff = (psf_stamp.shape[1] - pixels_to_keep) // 2
@@ -46,7 +40,7 @@ class PSFConvolutor(object):
         )
 
         # Renormalize to exactly 1
-        self._kernel = old_div(self._kernel, self._kernel.sum())
+        self._kernel = self._kernel / self._kernel.sum()
 
         self._expected_shape = (flat_sky_proj.npix_height, flat_sky_proj.npix_width)
 
@@ -55,7 +49,7 @@ class PSFConvolutor(object):
 
         shape = s1 + s2 - 1
 
-        self._fshape = [helper.next_fast_len(int(d)) for d in shape]
+        self._fshape = [next_fast_len(int(d)) for d in shape]
         self._fslice = tuple([slice(0, int(sz)) for sz in shape])
 
         self._psf_fft = rfftn(self._kernel, self._fshape)
@@ -73,9 +67,9 @@ class PSFConvolutor(object):
     def extended_source_image(self, ideal_image):
         # Convolve
 
-        assert np.all(ideal_image.shape == self._expected_shape), (
-            "Shape of image to be convolved is not correct."
-        )
+        assert np.all(
+            ideal_image.shape == self._expected_shape
+        ), "Shape of image to be convolved is not correct."
 
         ret = irfftn(rfftn(ideal_image, self._fshape) * self._psf_fft, self._fshape)[
             self._fslice

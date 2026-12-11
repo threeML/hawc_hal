@@ -1,9 +1,7 @@
-from __future__ import division
 
 import collections
 import contextlib
 import copy
-from builtins import range, str
 from typing import Union
 
 import astromodels
@@ -15,7 +13,6 @@ from astromodels import Parameter
 from astropy.convolution import Gaussian2DKernel
 from astropy.convolution import convolve_fft as convolve
 from numpy.typing import NDArray
-from past.utils import old_div
 from scipy.stats import poisson
 from threeML.io.logging import setup_logger
 from threeML.parallel import parallel_client
@@ -738,10 +735,10 @@ class HAL(PluginPrototype):
                 yerr_low[i] = mean - y_low
                 yerr_high[i] = y_high - mean
 
-        residuals = old_div((total_counts - total_model), np.sqrt(total_model))
+        residuals = (total_counts - total_model) / np.sqrt(total_model)
         residuals_err = [
-            old_div(yerr_high, np.sqrt(total_model)),
-            old_div(yerr_low, np.sqrt(total_model)),
+            yerr_high / np.sqrt(total_model),
+            yerr_low / np.sqrt(total_model),
         ]
 
         yerr = [yerr_high, yerr_low]
@@ -1011,7 +1008,7 @@ class HAL(PluginPrototype):
 
         if this_model_map is not None:
             # First divide for the pixel area because we need to interpolate brightness
-            # this_model_map = old_div(this_model_map, self._flat_sky_projection.project_plane_pixel_area)
+            # this_model_map = this_model_map / self._flat_sky_projection.project_plane_pixel_area
             this_model_map = (
                 this_model_map / self._flat_sky_projection.project_plane_pixel_area
             )
@@ -1040,7 +1037,7 @@ class HAL(PluginPrototype):
 
         if smoothing_kernel_sigma is not None:
             # Get the sigma in pixels
-            sigma = old_div(smoothing_kernel_sigma * 60, resolution)
+            sigma = smoothing_kernel_sigma * 60 / resolution
 
             proj = convolve(
                 list(proj),

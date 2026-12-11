@@ -1,9 +1,7 @@
-from builtins import str
-from builtins import object
 import pandas as pd
 
 
-class DataAnalysisBin(object):
+class DataAnalysisBin:
 
     def __init__(self, name, observation_hpx_map, background_hpx_map, active_pixels_ids, n_transits, scheme='RING'):
 

@@ -1,4 +1,3 @@
-from __future__ import print_function
 from hawc_hal import HAL
 import matplotlib.pyplot as plt
 from threeML import *

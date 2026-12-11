@@ -1,5 +1,4 @@
-from builtins import object
-class TF1Wrapper(object):
+class TF1Wrapper:
 
     def __init__(self, tf1_instance):
         # Make a copy so that if the passed instance was a pointer from a TFile,

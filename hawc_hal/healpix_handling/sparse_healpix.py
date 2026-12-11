@@ -1,4 +1,3 @@
-from builtins import object
 import numpy as np
 import healpy as hp
 import pandas as pd
@@ -10,7 +9,7 @@ def _not_implemented():  # pragma: no cover
     raise RuntimeError("You cannot use the base class. Use the derived classes.")
 
 
-class HealpixWrapperBase(object):
+class HealpixWrapperBase:
     """
     A class which wrap a numpy array containing an healpix map, in order to expose always the same interface
     independently of whether the underlying map is sparse or dense

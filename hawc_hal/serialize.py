@@ -1,10 +1,9 @@
-from builtins import object
 from pandas import HDFStore
 
 
 # This object is to decouple the serialization from any particular implementation. At the moment we use HDF5 through
 # pandas but this might change in the future. Without changing the external API, only changes here will be necessary.
-class Serialization(object):
+class Serialization:
 
     def __init__(self, filename, mode='r', compress=True):
 

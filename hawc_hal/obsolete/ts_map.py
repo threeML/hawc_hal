@@ -1,9 +1,6 @@
-from __future__ import division
 
-from builtins import object, range
 
 import numpy as np
-from past.utils import old_div
 from threeML import *
 from threeML.io.logging import setup_logger
 
@@ -20,10 +17,10 @@ from tqdm.auto import tqdm
 from hawc_hal.HAL import HAL
 from hawc_hal.region_of_interest import HealpixConeROI
 
-crab_diff_flux_at_1_TeV = old_div(2.65e-11, (u.TeV * u.cm**2 * u.s))
+crab_diff_flux_at_1_TeV = 2.65e-11 / (u.TeV * u.cm**2 * u.s)
 
 
-class ParallelTSmap(object):
+class ParallelTSmap:
     def __init__(
         self,
         maptree,

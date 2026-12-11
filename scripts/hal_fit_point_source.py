@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 
 # If ROOT is active, we need to skip its own command line parsing
-from builtins import map, range
 
 try:
     import ROOT

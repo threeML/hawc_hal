@@ -1,7 +1,3 @@
-from __future__ import division
-from __future__ import absolute_import
-from builtins import object
-from past.utils import old_div
 from astropy.io import fits
 from astropy.wcs import WCS
 from astropy.wcs.utils import proj_plane_pixel_area
@@ -34,8 +30,8 @@ def _get_header(ra, dec, pixel_size, coordsys, h, w):
     assert 0 <= ra <= 360
 
     header = fits.Header.fromstring(_fits_header % (h, w,
-                                                    old_div(h, 2), ra, pixel_size,
-                                                    old_div(w, 2), dec, pixel_size,
+                                                    h // 2, ra, pixel_size,
+                                                    w // 2, dec, pixel_size,
                                                     coordsys),
                                     sep='\n')
 
@@ -58,7 +54,7 @@ def _get_all_ra_dec(input_wcs, h, w):
     return world[:, 0], world[:, 1]
 
 
-class FlatSkyProjection(object):
+class FlatSkyProjection:
 
     def __init__(self, ra_center, dec_center, pixel_size_deg, npix_height, npix_width):
 

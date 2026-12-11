@@ -1,7 +1,5 @@
-from builtins import object
 import healpy as hp
 import numpy as np
-import six
 
 from scipy.ndimage import map_coordinates
 
@@ -60,7 +58,7 @@ def _convert_world_coordinates(lon_in, lat_in, wcs_in, wcs_out):
     return lon_out, lat_out
 
 
-class FlatSkyToHealpixTransform(object):
+class FlatSkyToHealpixTransform:
     """
     A class to perform transformation from a flat sky projection to Healpix optimized to be used for the same
     transformation over and over again.
@@ -91,7 +89,7 @@ class FlatSkyToHealpixTransform(object):
 
         # Interpolate
 
-        if isinstance(order, six.string_types):
+        if isinstance(order, str):
             order = ORDER[order]
 
         self._order = order

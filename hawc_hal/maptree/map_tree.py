@@ -1,11 +1,9 @@
-from __future__ import absolute_import, division
 
 import os
 
 import astropy.units as u
 import numpy as np
 import pandas as pd
-from past.utils import old_div
 from threeML.io.file_utils import sanitize_filename
 from threeML.io.logging import setup_logger
 from threeML.io.rich_display import display
@@ -146,7 +144,7 @@ class MapTree:
 
         df["Obs counts"] = obs_counts
         df["Bkg counts"] = bkg_counts
-        df["obs/bkg"] = old_div(obs_counts, bkg_counts)
+        df["obs/bkg"] = obs_counts / bkg_counts
         df["Pixels in ROI"] = n_pixels
         df["Area (deg^2)"] = sky_area
 

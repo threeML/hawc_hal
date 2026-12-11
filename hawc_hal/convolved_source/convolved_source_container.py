@@ -1,5 +1,4 @@
-from builtins import object
-class ConvolvedSourcesContainer(object):
+class ConvolvedSourcesContainer:
     def __init__(self):
 
         self._cache = []

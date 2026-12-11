@@ -2,7 +2,6 @@ from hawc_hal.healpix_handling.flat_sky_to_healpix import _parse_coord_system, _
 from hawc_hal.special_values import UNSEEN
 import healpy as hp
 import numpy as np
-import six
 from scipy.ndimage import map_coordinates
 
 from astropy import units as u
@@ -31,7 +30,7 @@ def image_to_healpix(data, wcs_in, coord_system_out,
 
     # Interpolate
 
-    if isinstance(order, six.string_types):
+    if isinstance(order, str):
         order = ORDER[order]
 
     healpix_data_ = map_coordinates(data, [xinds, yinds],
