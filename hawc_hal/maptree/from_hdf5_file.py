@@ -84,20 +84,20 @@ def from_hdf5_file(map_tree_file, roi, transits):
 
             # Read only the pixels that the user wants
             observation_hpx_map = SparseHealpix(
-                this_df.loc[active_pixels_user, "observation"].values,
+                this_df.loc[active_pixels_user, "observation"].to_numpy(copy=True),
                 active_pixels_user,
                 this_meta["nside"],
             )
             background_hpx_map = SparseHealpix(
-                this_df.loc[active_pixels_user, "background"].values,
+                this_df.loc[active_pixels_user, "background"].to_numpy(copy=True),
                 active_pixels_user,
                 this_meta["nside"],
             )
 
         else:
             # Full sky
-            observation_hpx_map = DenseHealpix(this_df.loc[:, "observation"].values)
-            background_hpx_map = DenseHealpix(this_df.loc[:, "background"].values)
+            observation_hpx_map = DenseHealpix(this_df.loc[:, "observation"].to_numpy(copy=True))
+            background_hpx_map = DenseHealpix(this_df.loc[:, "background"].to_numpy(copy=True))
 
             # This signals the DataAnalysisBin that we are dealing with a full sky map
             active_pixels_user = None
