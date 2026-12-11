@@ -4,7 +4,6 @@ from builtins import object, range
 
 import numpy as np
 from numpy.fft import irfftn, rfftn
-from past.utils import old_div
 
 # from scipy.signal import fftconvolve
 from scipy.fftpack import helper
@@ -25,7 +24,7 @@ class PSFConvolutor(object):
 
         # Crop the kernel at the appropriate radius for this PSF (making sure is divisible by 2)
         kernel_radius_px = int(
-            np.ceil(old_div(self._psf.kernel_radius, flat_sky_proj.pixel_size))
+            np.ceil(self._psf.kernel_radius / flat_sky_proj.pixel_size)
         )
         pixels_to_keep = kernel_radius_px * 2
 
@@ -46,7 +45,7 @@ class PSFConvolutor(object):
         )
 
         # Renormalize to exactly 1
-        self._kernel = old_div(self._kernel, self._kernel.sum())
+        self._kernel = self._kernel / self._kernel.sum()
 
         self._expected_shape = (flat_sky_proj.npix_height, flat_sky_proj.npix_width)
 

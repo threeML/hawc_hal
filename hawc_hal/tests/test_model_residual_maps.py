@@ -1,5 +1,4 @@
 from __future__ import division
-from past.utils import old_div
 import pytest
 from os.path import dirname
 from hawc_hal import HealpixConeROI, HAL

@@ -12,7 +12,6 @@ import numpy as np
 import pandas as pd
 import uproot
 from numpy.typing import NDArray
-from past.utils import old_div
 from threeML.io.file_utils import file_existing_and_readable, sanitize_filename
 from threeML.io.logging import setup_logger
 
@@ -516,8 +515,8 @@ class HAWCResponse:
             # Now linearly interpolate between them
 
             # Compute the weights according to the distance to the source
-            w1 = old_div((dec - dec_bin_two), (dec_bin_one - dec_bin_two))
-            w2 = old_div((dec - dec_bin_one), (dec_bin_two - dec_bin_one))
+            w1 = (dec - dec_bin_two) / (dec_bin_one - dec_bin_two)
+            w2 = (dec - dec_bin_one) / (dec_bin_two - dec_bin_one)
 
             new_responses = collections.OrderedDict()
 
