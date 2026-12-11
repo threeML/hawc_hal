@@ -1,10 +1,8 @@
-
-
 import numpy as np
 from numpy.fft import irfftn, rfftn
 
 # from scipy.signal import fftconvolve
-from scipy.fftpack import helper
+from scipy.fftpack import next_fast_len
 
 from .psf_interpolator import PSFInterpolator
 
@@ -27,10 +25,9 @@ class PSFConvolutor:
         pixels_to_keep = kernel_radius_px * 2
 
         assert (
-            pixels_to_keep <= psf_stamp.shape[0] and pixels_to_keep <= psf_stamp.shape[1]
-        ), (
-            "The kernel is too large with respect to the model image. Enlarge your model radius."
-        )
+            pixels_to_keep <= psf_stamp.shape[0]
+            and pixels_to_keep <= psf_stamp.shape[1]
+        ), "The kernel is too large with respect to the model image. Enlarge your model radius."
 
         xoff = (psf_stamp.shape[0] - pixels_to_keep) // 2
         yoff = (psf_stamp.shape[1] - pixels_to_keep) // 2
@@ -52,7 +49,7 @@ class PSFConvolutor:
 
         shape = s1 + s2 - 1
 
-        self._fshape = [helper.next_fast_len(int(d)) for d in shape]
+        self._fshape = [next_fast_len(int(d)) for d in shape]
         self._fslice = tuple([slice(0, int(sz)) for sz in shape])
 
         self._psf_fft = rfftn(self._kernel, self._fshape)
@@ -70,9 +67,9 @@ class PSFConvolutor:
     def extended_source_image(self, ideal_image):
         # Convolve
 
-        assert np.all(ideal_image.shape == self._expected_shape), (
-            "Shape of image to be convolved is not correct."
-        )
+        assert np.all(
+            ideal_image.shape == self._expected_shape
+        ), "Shape of image to be convolved is not correct."
 
         ret = irfftn(rfftn(ideal_image, self._fshape) * self._psf_fft, self._fshape)[
             self._fslice
