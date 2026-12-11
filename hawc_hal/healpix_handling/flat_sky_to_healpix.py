@@ -1,6 +1,5 @@
 import healpy as hp
 import numpy as np
-import six
 
 from scipy.ndimage import map_coordinates
 
@@ -90,7 +89,7 @@ class FlatSkyToHealpixTransform:
 
         # Interpolate
 
-        if isinstance(order, six.string_types):
+        if isinstance(order, str):
             order = ORDER[order]
 
         self._order = order
