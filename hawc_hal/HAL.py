@@ -1,9 +1,7 @@
-from __future__ import division
 
 import collections
 import contextlib
 import copy
-from builtins import range, str
 from typing import Union
 
 import astromodels

@@ -1,8 +1,7 @@
-from __future__ import absolute_import, annotations
+from __future__ import annotations
 
 import collections
 import multiprocessing
-from builtins import str
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Union

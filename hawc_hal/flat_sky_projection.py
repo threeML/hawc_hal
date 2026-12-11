@@ -1,6 +1,3 @@
-from __future__ import division
-from __future__ import absolute_import
-from builtins import object
 from astropy.io import fits
 from astropy.wcs import WCS
 from astropy.wcs.utils import proj_plane_pixel_area
@@ -57,7 +54,7 @@ def _get_all_ra_dec(input_wcs, h, w):
     return world[:, 0], world[:, 1]
 
 
-class FlatSkyProjection(object):
+class FlatSkyProjection:
 
     def __init__(self, ra_center, dec_center, pixel_size_deg, npix_height, npix_width):
 

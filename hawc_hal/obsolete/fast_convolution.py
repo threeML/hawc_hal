@@ -1,4 +1,3 @@
-from builtins import object, range
 
 import numpy as np
 from numba import float64, jit
@@ -66,7 +65,7 @@ def _centered(arr, newsize):
     return arr[tuple(myslice)]
 
 
-class FastConvolution(object):
+class FastConvolution:
     def __init__(self, ras, decs, nhpix, nwpix, psf_instance):
         # Make the PSF image
         psf_image = np.zeros((nhpix, nwpix))

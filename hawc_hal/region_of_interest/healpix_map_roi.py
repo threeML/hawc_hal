@@ -1,4 +1,3 @@
-from __future__ import division
 import numpy as np
 import astropy.units as u
 import healpy as hp

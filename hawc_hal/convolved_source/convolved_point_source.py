@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import zip
-from builtins import object
 import os
 import collections
 import numpy as np
@@ -14,7 +11,7 @@ log = setup_logger(__name__)
 log.propagate = False
 
 
-class ConvolvedPointSource(object):
+class ConvolvedPointSource:
 
     def __init__(self, source, response, flat_sky_projection):
 

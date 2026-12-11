@@ -1,7 +1,5 @@
-from __future__ import division
 
 import copy
-from builtins import object, zip
 
 import numpy as np
 import pandas as pd
@@ -45,7 +43,7 @@ class InvalidPSFError(ValueError):
     pass
 
 
-class PSFWrapper(object):
+class PSFWrapper:
     def __init__(self, xs, ys, brightness_interp_x=None, brightness_interp_y=None):
         self._xs = xs
         self._ys = ys

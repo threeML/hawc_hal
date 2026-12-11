@@ -1,4 +1,3 @@
-from builtins import object
 import numpy as np
 from ..util import cartesian
 import scipy.spatial.qhull as qhull
@@ -27,7 +26,7 @@ def interpolate(values, vtx, wts):  # pragma: no cover
     return np.einsum('nj,nj->n', np.take(values, vtx), wts)
 
 
-class FastLinearInterpolatorIrregularGrid(object):  # pragma: no cover
+class FastLinearInterpolatorIrregularGrid:  # pragma: no cover
 
     def __init__(self, data_shape, new_coords):
 

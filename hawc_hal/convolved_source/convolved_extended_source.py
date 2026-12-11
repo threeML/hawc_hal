@@ -1,6 +1,3 @@
-from __future__ import division
-from builtins import zip
-from builtins import object
 import numpy as np
 
 from astromodels import use_astromodels_memoization
@@ -27,7 +24,7 @@ def _select_with_wrap_around(arr, start, stop, wrap=(360, 0)):
 deg2_to_rad2 = 0.00030461741978670857
 
 
-class ConvolvedExtendedSource(object):
+class ConvolvedExtendedSource:
 
     def __init__(self, source, response, flat_sky_projection):
 

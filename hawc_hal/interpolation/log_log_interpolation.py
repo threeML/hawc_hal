@@ -1,11 +1,10 @@
-from builtins import object
 import numpy as np
 from numpy import log10
 from math import log10 as mlog10
 import scipy.interpolate
 
 
-class LogLogInterpolator(object):  # pragma: no cover
+class LogLogInterpolator:  # pragma: no cover
 
     def __init__(self, x, y, k=2):
 

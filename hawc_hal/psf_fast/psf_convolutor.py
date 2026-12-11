@@ -1,6 +1,4 @@
-from __future__ import absolute_import, division
 
-from builtins import object, range
 
 import numpy as np
 from numpy.fft import irfftn, rfftn
@@ -11,7 +9,7 @@ from scipy.fftpack import helper
 from .psf_interpolator import PSFInterpolator
 
 
-class PSFConvolutor(object):
+class PSFConvolutor:
     def __init__(self, psf_wrapper, flat_sky_proj):
         self._psf = psf_wrapper  # type: PSFWrapper
         self._flat_sky_proj = flat_sky_proj

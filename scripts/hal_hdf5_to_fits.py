@@ -1,8 +1,6 @@
-from __future__ import print_function
 
 import argparse
 import os
-from builtins import range
 from datetime import datetime
 
 import healpy as hp

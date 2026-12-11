@@ -1,4 +1,3 @@
-from __future__ import print_function
 import copy
 import pytest
 from hawc_hal.psf_fast import InvalidPSF, InvalidPSFError

@@ -1,6 +1,4 @@
-from __future__ import division
 
-from builtins import object, range
 
 import numpy as np
 from threeML import *
@@ -22,7 +20,7 @@ from hawc_hal.region_of_interest import HealpixConeROI
 crab_diff_flux_at_1_TeV = 2.65e-11 / (u.TeV * u.cm**2 * u.s)
 
 
-class ParallelTSmap(object):
+class ParallelTSmap:
     def __init__(
         self,
         maptree,

@@ -1,11 +1,9 @@
-from __future__ import division
-from builtins import object
 import numpy as np
 
 from numba import jit
 
 
-class FastBilinearInterpolation(object):
+class FastBilinearInterpolation:
     """
     A super fast bilinar interpolation implementation which exploits the fact that we are always interpolating in the
     same grid. For example, if we always go from the same flat sky projection to the same Healpix map, we can precompute

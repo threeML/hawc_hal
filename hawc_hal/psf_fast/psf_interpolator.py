@@ -1,5 +1,3 @@
-from __future__ import division
-from builtins import object
 import numpy as np
 import collections
 from hawc_hal import flat_sky_projection
@@ -21,7 +19,7 @@ def _divide_in_blocks(arr, nrows, ncols):
             .reshape(-1, nrows, ncols))
 
 
-class PSFInterpolator(object):
+class PSFInterpolator:
 
     def __init__(self, psf_wrapper, flat_sky_proj):
 
