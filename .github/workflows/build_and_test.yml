@@ -29,19 +29,19 @@ jobs:
         strategy:
             matrix:
                 os: ["ubuntu-latest", "macos-latest"]
-                python-version: [3.7]
+                python-version: ["3.11", "3.12", "3.13"]
             fail-fast: false
         runs-on: ${{ matrix.os }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
             - name: Cache conda
-              uses: actions/cache@v2
+              uses: actions/cache@v4
               with:
                   path: ~/conda_pkgs_dir
                   key: conda-${{ matrix.os }}-python-${{ matrix.python-version }}-${{ hashFiles('environment-ci-new.yml') }}
             - name: Setup Miniconda
-              uses: conda-incubator/setup-miniconda@v2
+              uses: conda-incubator/setup-miniconda@v3
               with:
                   auto-update-conda: true
                   auto-activate-base: false
@@ -103,19 +103,19 @@ jobs:
         strategy:
             matrix:
                 os: ["ubuntu-latest", "macos-latest"]
-                python-version: [3.7]
+                python-version: ["3.11", "3.12", "3.13"]
             fail-fast: false
         runs-on: ${{ matrix.os }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
             - name: Cache conda
-              uses: actions/cache@v2
+              uses: actions/cache@v4
               with:
                   path: ~/conda_pkgs_dir
                   key: conda-${{ matrix.os }}-python-${{ matrix.python-version }}-${{ hashFiles('environment-ci-new.yml') }}
             - name: Setup Miniconda
-              uses: conda-incubator/setup-miniconda@v2
+              uses: conda-incubator/setup-miniconda@v3
               with:
                   auto-update-conda: true
                   auto-activate-base: false
@@ -180,19 +180,19 @@ jobs:
         strategy:
             matrix:
                 os: ["ubuntu-latest", "macos-latest"]
-                python-version: [3.7]
+                python-version: ["3.11", "3.12", "3.13"]
             fail-fast: false
         runs-on: ${{ matrix.os }}
         steps:
             - name: Checkout
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
             - name: Cache conda
-              uses: actions/cache@v2
+              uses: actions/cache@v4
               with:
                   path: ~/conda_pkgs_dir
                   key: conda-${{ matrix.os }}-python-${{ matrix.python-version }}-${{ hashFiles('environment-ci-new.yml') }}
             - name: Setup Miniconda
-              uses: conda-incubator/setup-miniconda@v2
+              uses: conda-incubator/setup-miniconda@v3
               with:
                   auto-update-conda: true
                   auto-activate-base: false
