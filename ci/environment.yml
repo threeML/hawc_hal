@@ -22,7 +22,7 @@ dependencies:
   - pyyaml>=5.1
   - dill
   - iminuit>=2
-  - astromodels>=2.2
+  - astromodels>=2.6
   - astroquery
   - corner>=1.0.2
   - pandas>=0.23
@@ -43,7 +43,7 @@ dependencies:
   - ipopt
   - numdifftools
   - tqdm
-  - threeml>=2.2.1
+  - threeml>=2.6
   - future
   - numba
   - reproject

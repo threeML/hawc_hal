@@ -62,7 +62,7 @@ jobs:
                   echo "HOME= ${HOME}"
                   echo "Python version: ${{matrix.python-version}}"
 
-                  mamba install ${compilers} pytest codecov pytest-cov git astromodels threeML numba reproject root flake8
+                  mamba install ${compilers} pytest codecov pytest-cov git "astromodels>=2.6" "threeML>=2.6" numba reproject root flake8
                   
             - name: Conda list
               shell: bash -l {0}
@@ -131,7 +131,7 @@ jobs:
                   echo "HOME= ${HOME}"
                   echo "Python version: ${{matrix.python-version}}"
 
-                  mamba install pytest codecov pytest-cov git astromodels threeML numba reproject root flake8
+                  mamba install pytest codecov pytest-cov git "astromodels>=2.6" "threeML>=2.6" numba reproject root flake8
                   
                   pip uninstall astromodels threeML -y
                   pip install git+https://github.com/threeml/astromodels.git
@@ -203,7 +203,7 @@ jobs:
                   echo "HOME= ${HOME}"
                   echo "Python version: ${{matrix.python-version}}"
 
-                  mamba install pytest codecov pytest-cov git astromodels threeML numba reproject root flake8
+                  mamba install pytest codecov pytest-cov git "astromodels>=2.6" "threeML>=2.6" numba reproject root flake8
                   pip uninstall astromodels threeML -y
                   pip install git+https://github.com/threeml/astromodels.git@dev
                   pip install git+https://github.com/threeml/threeML.git@dev
