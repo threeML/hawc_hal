@@ -47,7 +47,8 @@ jobs:
                   auto-activate-base: false
                   activate-environment: test_env
                   python-version: ${{ matrix.python-version }}
-                  channels: conda-forge, xspecmodels, threeml, defaults
+                  channels: conda-forge, xspecmodels, threeml
+                  conda-remove-defaults: "true"
                   environment-file: ci/environment.yml
                   mamba-version: "*"
                   
@@ -55,14 +56,8 @@ jobs:
               shell: bash -l {0}
               run: |
                   # Make sure we fail in case of error
-                  if [[ ${{matrix.os}} == ubuntu-latest ]];
-                  then
-                  miniconda_os=Linux
-                  compilers="gcc_linux-64 gxx_linux-64"
-                  else  # osx
-                  miniconda_os=MacOSX
-                  compilers="clang_osx-64 clangxx_osx-64 gfortran_osx-64"
-                  fi
+                  # conda-forge metapackages that pick the compilers for the runner's own OS and CPU
+                  compilers="c-compiler cxx-compiler fortran-compiler"
 
                   echo "HOME= ${HOME}"
                   echo "Python version: ${{matrix.python-version}}"
@@ -121,7 +116,8 @@ jobs:
                   auto-activate-base: false
                   activate-environment: test_env
                   python-version: ${{ matrix.python-version }}
-                  channels: conda-forge, xspecmodels, threeml, defaults
+                  channels: conda-forge, xspecmodels, threeml
+                  conda-remove-defaults: "true"
                   environment-file: ci/environment.yml
                   mamba-version: "*"
                   
@@ -129,14 +125,8 @@ jobs:
               shell: bash -l {0}
               run: |
                   # Make sure we fail in case of error
-                  if [[ ${{matrix.os}} == ubuntu-latest ]];
-                  then
-                  miniconda_os=Linux
-                  compilers="gcc_linux-64 gxx_linux-64"
-                  else  # osx
-                  miniconda_os=MacOSX
-                  compilers="clang_osx-64 clangxx_osx-64 gfortran_osx-64"
-                  fi
+                  # conda-forge metapackages that pick the compilers for the runner's own OS and CPU
+                  compilers="c-compiler cxx-compiler fortran-compiler"
 
                   echo "HOME= ${HOME}"
                   echo "Python version: ${{matrix.python-version}}"
@@ -198,7 +188,8 @@ jobs:
                   auto-activate-base: false
                   activate-environment: test_env
                   python-version: ${{ matrix.python-version }}
-                  channels: conda-forge, xspecmodels, threeml, defaults
+                  channels: conda-forge, xspecmodels, threeml
+                  conda-remove-defaults: "true"
                   environment-file: ci/environment.yml
                   mamba-version: "*"
                   
@@ -206,14 +197,8 @@ jobs:
               shell: bash -l {0}
               run: |
                   # Make sure we fail in case of error
-                  if [[ ${{matrix.os}} == ubuntu-latest ]];
-                  then
-                  miniconda_os=Linux
-                  compilers="gcc_linux-64 gxx_linux-64"
-                  else  # osx
-                  miniconda_os=MacOSX
-                  compilers="clang_osx-64 clangxx_osx-64 gfortran_osx-64"
-                  fi
+                  # conda-forge metapackages that pick the compilers for the runner's own OS and CPU
+                  compilers="c-compiler cxx-compiler fortran-compiler"
 
                   echo "HOME= ${HOME}"
                   echo "Python version: ${{matrix.python-version}}"
