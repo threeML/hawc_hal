@@ -1,50 +1,59 @@
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry]
+[project]
 name = "hawc_hal"
 version = "1.1"
-authors = ["Giacomo Vianello <giacomov@stanford.edu>"]
-maintainers = [
-  "Xiaojie Wang <xwang32@mtu.edu>",
-  "Ramiro Torres-Escobedo <rtorrese@proton.me>",
-]
 description = "HAWC Accelerated Likelihood; Read and handle HAWC data"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
 license = "BSD-3-Clause"
-packages = [{ include = "hawc_hal" }, { include = "scripts" }]
+authors = [{ name = "Giacomo Vianello", email = "giacomov@stanford.edu" }]
+maintainers = [
+  { name = "Xiaojie Wang", email = "xwang32@mtu.edu" },
+  { name = "Ramiro Torres-Escobedo", email = "rtorrese@proton.me" },
+]
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "astromodels>=2.6",
+  "astropy",
+  "awkward",
+  "healpy",
+  "hist",
+  "matplotlib",
+  "mplhep",
+  "numba",
+  "numpy>=1.14",
+  "pandas",
+  "reproject",
+  "scipy",
+  "threeml",
+  "tqdm",
+  "uproot",
+]
 
-[tool.poetry.urls]
+[project.urls]
+"Bug Tracker" = "https://github.com/threeML/hawc_hal/issues"
+documentation = "https://threeml.readthedocs.io/en/stable/notebooks/hal_example.html"
 homepage = "https://threeml.readthedocs.io/en/stable/index.html"
 repository = "https://github.com/threeML/hawc_hal"
-documentation = "https://threeml.readthedocs.io/en/stable/notebooks/hal_example.html"
-"Bug Tracker" = "https://github.com/threeML/hawc_hal/issues"
 
-[tool.poetry.dependencies]
-python = "^3.8"
-numpy = ">=1.14"
-healpy = "*"
-threeml = "*"
-astromodels = "*"
-pandas = "*"
-pytest = "*"
-astropy = "*"
-scipy = "*"
-matplotlib = "*"
-numba = "*"
-reproject = "*"
-tqdm = "*"
-uproot = "*"
-awkward = "*"
-mplhep = "*"
-hist = "*"
-ruff = "*"
-pyright = "*"
-
-
-[tool.poetry.scripts]
-hdf5tofits = "scripts.hal_hdf5_to_fits:main"
+[project.scripts]
 halfitpointsrc = "scripts.hal_fit_point_source:main"
+hdf5tofits = "scripts.hal_hdf5_to_fits:main"
+
+[dependency-groups]
+dev = ["pyright", "pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# scripts/ has no __init__.py, so list both packages explicitly
+packages = ["hawc_hal", "scripts"]
 
 [tool.ruff]
 include = [
@@ -83,8 +92,6 @@ exclude = [
 ]
 line-length = 88
 indent-width = 4
-docstring-code-format = false
-
 
 [tool.ruff.format]
 # Like Black, use double quotes for strings.
