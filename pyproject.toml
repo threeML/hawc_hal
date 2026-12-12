@@ -55,6 +55,10 @@ build-backend = "hatchling.build"
 # scripts/ has no __init__.py, so list both packages explicitly
 packages = ["hawc_hal", "scripts"]
 
+[tool.uv]
+# Intel Macs are not supported: leave them out of uv.lock
+environments = ["sys_platform != 'darwin' or platform_machine == 'arm64'"]
+
 [tool.ruff]
 include = [
   "pyproject.toml",
